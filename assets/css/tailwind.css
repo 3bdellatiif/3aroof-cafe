@@ -1,0 +1,33 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+  body { @apply bg-bg font-sans text-base text-ink antialiased; line-height: 1.7; }
+  ::selection { @apply bg-accent text-bg; }
+  :focus-visible { @apply outline outline-2 outline-offset-2 outline-accent; }
+}
+
+@layer components {
+  .btn { @apply inline-flex h-12 items-center rounded-lg px-5 transition-colors; }
+  .btn-p { @apply btn bg-ink text-bg hover:bg-ink/90; }
+  .btn-s { @apply btn border border-ink/[.08] bg-raised hover:bg-ink/10; }
+}
+
+/* Arabic gets Reem Kufi for the headline; letter spacing stays 0 */
+.display { font-family: 'Readex Pro', sans-serif; font-weight: 500; line-height: 1.3; }
+:lang(ar) .display { font-family: 'Reem Kufi', 'Readex Pro', sans-serif; }
+:lang(en) .display { letter-spacing: -0.02em; line-height: 1.1; }
+
+/* One entrance on load, short stagger */
+@keyframes rise { from { opacity: 0; transform: translateY(10px); } }
+.rise { animation: rise 0.5s cubic-bezier(0.22, 1, 0.36, 1) both; animation-delay: calc(var(--i, 0) * 60ms); }
+
+.fade-enter-active, .fade-leave-active { transition: opacity 0.2s; }
+.fade-enter-from, .fade-leave-to { opacity: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, ::before, ::after { animation: none !important; transition: none !important; }
+}
